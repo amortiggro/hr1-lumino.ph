@@ -1,0 +1,64 @@
+/* Dashboard Layout Fix - Force Fixed Sidebar & Correct Main Content Margin */
+
+/* 1. RESET WRAPPER */
+.wrapper {
+    display: block !important; /* Override flex if it's causing issues */
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* 2. FIX SIDEBAR POSITION */
+/* Assuming .sidebar-left is the class for the sidebar */
+aside.sidebar-left {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px !important;
+    z-index: 1000;
+    overflow-y: auto;
+    background-color: #fff; /* Ensure it has a background */
+    padding-top: 0;
+}
+
+/* 3. ADJUST MAIN CONTENT */
+/* The main content wrapper needs to be pushed right */
+.wrapper .main {
+    margin-left: 250px !important; /* Match sidebar width */
+    width: calc(100% - 250px) !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4. FIX TOPBAR */
+/* Make topbar sticky or fixed at the top of the main content */
+.topnav {
+    width: 100%;
+    z-index: 900;
+    background-color: #fff; /* Ensure background */
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid #e9ecef; /* Optional: Separator */
+}
+
+/* 5. RESPONSIVE behavior */
+@media (max-width: 991.98px) {
+    /* Collapsed sidebar on mobile/tablet */
+    aside.sidebar-left {
+        left: -250px; /* Hide off-screen by default */
+        transition: left 0.3s ease;
+    }
+
+    aside.sidebar-left.open {
+        left: 0; /* Slide in when open */
+    }
+
+    .wrapper .main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+    
+    /* Overlay when sidebar is open on mobile? 
+       (Optional, if the JS supports a backdrop) */
+}

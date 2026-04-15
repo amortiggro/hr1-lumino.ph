@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Live Dashboard Test</title>
+    <script src="../js/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .metric {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .metric h3 {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .metric .value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1b68ff;
+        }
+
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔴 LIVE Dashboard Test</h1>
+    <div id="status" class="status">Loading...</div>
+
+    <div class="metric">
+        <h3>Pending Applicants</h3>
+        <div class="value" id="pending">-</div>
+    </div>
+
+    <div class="metric">
+        <h3>Onboarding</h3>
+        <div class="value" id="onboarding">-</div>
+    </div>
+
+    <div class="metric">
+        <h3>Open Positions</h3>
+        <div class="value" id="jobs">-</div>
+    </div>
+
+    <div class="metric">
+        <h3>Acceptance Rate</h3>
+        <div class="value" id="acceptance">-</div>
+    </div>
+
+    <script>
+        function fetchData() {
+            console.log('🔄 Fetching data from API...');
+
+            $.ajax({
+                url: 'api_dashboard_stats.php',
+                method: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    console.log('✅ API Success:', data);
+
+                    $('#pending').text(data.pendingCount || 0);
+                    $('#onboarding').text(data.onboardingCount || 0);
+                    $('#jobs').text(data.jobsCount || 0);
+                    $('#acceptance').text((data.analytics?.acceptanceRate || 0) + '%');
+
+                    $('#status').removeClass('error').addClass('success')
+                        .text('✅ Connected! Data loaded successfully. Auto-refreshing every 5 seconds...');
+                },
+                error: function (xhr, status, error) {
+                    console.error('❌ API Error:', xhr.status, error);
+                    console.error('Response:', xhr.responseText);
+
+                    $('#status').removeClass('success').addClass('error')
+                        .html('❌ API Error: ' + xhr.status + ' - ' + error +
+                            '<br>Check console (F12) for details');
+                }
+            });
+        }
+
+        // Fetch immediately and every 5 seconds
+        $(document).ready(function () {
+            fetchData();
+            setInterval(fetchData, 5000);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<?php
+class Database
+{
+    private $host = "localhost";
+    private $db;
+    private $user;
+    private $pass;
+    private $charset = "utf8mb4";
+    private $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ];
+    public $db_name_debug; // Exposed for debugging
+
+    public function open()
+    {
+        // Environment Detection
+        $whitelist = array('127.0.0.1', '::1', 'localhost');
+        $http_host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+
+        if (in_array($http_host, $whitelist)) {
+            // LOCAL SETTINGS
+            $this->db = "recruitment";
+            $this->db_name_debug = "recruitment (LOCAL)";
+            $this->user = "root";  // Assuming standard XAMPP user
+            $this->pass = "";      // Standard XAMPP has no password
+        } else {
+            // REMOTE SETTINGS - Replace with your actual credentials
+            $this->db = "your_database_name";
+            $this->db_name_debug = "your_database_name (REMOTE - " . $http_host . ")";
+            $this->user = "your_database_user";
+            $this->pass = "your_database_password";
+        }
+
+        $dsn = "mysql:host=$this->host;dbname=$this->db;charset=$this->charset";
+        try {
+            $pdo = new PDO($dsn, $this->user, $this->pass, $this->options);
+            return $pdo;
+        } catch (PDOException $e) {
+            die("Database connection failed: " . $e->getMessage());
+        }
+    }
+}
+
+$pdo = new Database();
+$conn = $pdo->open();
+
+$mailer_un = "your_email@gmail.com";
+$mailer_pass = "your_app_password";
+
+// Google OAuth Credentials - Replace with your actual credentials
+$google_client_id = "your_google_client_id.apps.googleusercontent.com";
+$google_client_secret = "your_google_client_secret";
+$google_redirect_uri = "http://localhost/hr1/auth/google_login.php"; // Adjust for production if needed

@@ -1,0 +1,31 @@
+# Environment and secrets
+config.php
+.env
+.env.local
+
+# Composer dependencies
+vendor/
+
+# Nested project folder
+hr1/
+
+# Logs and debug files
+*.log
+debug_*.txt
+*_debug.txt
+
+# Uploaded files (should be stored separately)
+uploads/
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.cache

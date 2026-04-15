@@ -1,0 +1,74 @@
+/* Dashboard Layout Fix V2 - Specific Selectors & Cache Busting */
+
+/* 1. RESET WRAPPER */
+body .wrapper {
+    display: block !important;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+}
+
+/* 2. FIX SIDEBAR POSITION (Using ID for specificity) */
+#leftSidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px !important;
+    z-index: 1050;
+    /* Bootstrap default modal is 1050, needs to be under modal backdrop but over content */
+    overflow-y: auto;
+    background-color: #fff !important;
+    padding-top: 0;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 3. ADJUST MAIN CONTENT */
+body .wrapper .main {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: #f8f9fa;
+    /* Ensure background matches body */
+}
+
+/* 4. FIX TOPBAR */
+nav.topnav {
+    width: 100% !important;
+    z-index: 1000 !important;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    /* Modern glass effect */
+    position: sticky !important;
+    top: 0;
+    left: 0;
+    border-bottom: 1px solid #e9ecef !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+/* 5. RESPONSIVE behavior */
+@media (max-width: 991.98px) {
+    #leftSidebar {
+        left: -250px !important;
+        transition: left 0.3s ease;
+    }
+
+    #leftSidebar.open {
+        left: 0 !important;
+    }
+
+    body .wrapper .main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Ensure content is pushed down if topbar is fixed */
+    body .wrapper .main .content {
+        padding-top: 1rem;
+    }
+}

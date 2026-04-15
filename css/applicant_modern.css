@@ -1,0 +1,102 @@
+/* Applicant-specific timeline styles should remain here */
+:root {
+    --primary: #1b68ff;
+    --primary-dark: #0045ce;
+    --primary-rgb: 27, 104, 255;
+}
+
+/* Dashboard Metrics */
+.card-title {
+    font-weight: 600;
+}
+
+#stats-apps,
+#stats-interviews,
+#stats-badges {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Timeline V2 (Modern Step Style) */
+.timeline-v2 .circle-sm {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    font-size: 14px;
+}
+
+.timeline-v2 .circle.bg-primary {
+    background: var(--primary) !important;
+}
+
+.timeline-v2 .circle.bg-success {
+    background: var(--secondary) !important;
+}
+
+.timeline-v2 .circle.bg-info {
+    background: #38bdf8 !important;
+}
+
+.timeline-v2 .circle.bg-warning {
+    background: #fbbf24 !important;
+}
+
+/* Buttons */
+body .btn-primary,
+html body .btn-primary {
+    background-color: #1b68ff !important;
+    background-image: linear-gradient(135deg, #1b68ff, #0045ce) !important;
+    border: none !important;
+    border-radius: 0.75rem !important;
+    padding: 0.6rem 1.2rem !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 6px rgba(27, 104, 255, 0.2) !important;
+    transition: all 0.3s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body .btn-primary:hover,
+html body .btn-primary:hover {
+    transform: scale(1.02) !important;
+    background-color: #2b78ff !important;
+    background-image: linear-gradient(135deg, #2b78ff, #1055de) !important;
+    box-shadow: 0 6px 15px rgba(27, 104, 255, 0.3) !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+body .btn-primary:active,
+body .btn-primary:focus {
+    background-color: #0045ce !important;
+    transform: scale(0.98) !important;
+}
+
+/* Application Status Pill */
+.badge-primary {
+    background: rgba(99, 102, 241, 0.1) !important;
+    color: var(--primary) !important;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    padding: 0.4rem 0.8rem;
+    border-radius: 2rem;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-content {
+    animation: fadeIn 0.5s ease-out;
+}

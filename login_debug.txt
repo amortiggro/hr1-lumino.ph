@@ -1,0 +1,10 @@
+Array
+(
+    [id] => 7
+    [firstname] => Rave
+    [lastname] => User
+    [password] => $2y$10$C3Za8pyuNenZMEWve30UnujbrL8o9GjRduD6bxeZOeoaIDZ7TTHfq
+    [role] => admin
+)
+
+Target: []

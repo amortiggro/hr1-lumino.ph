@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Final API Test</title>
+    <script src="../js/jquery.min.js"></script>
+</head>
+
+<body>
+    <h1>Testing Fixed API</h1>
+    <button id="test">Test API</button>
+    <pre id="output"></pre>
+
+    <script>
+        $('#test').click(function () {
+            $.ajax({
+                url: 'api_dashboard_stats.php',
+                method: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    $('#output').text('SUCCESS!\n\n' + JSON.stringify(data, null, 2));
+                    console.log('API Data:', data);
+                },
+                error: function (xhr) {
+                    $('#output').text('ERROR!\n\nStatus: ' + xhr.status + '\n' + xhr.responseText);
+                }
+            });
+        });
+
+        // Auto-run
+        $(document).ready(function () {
+            $('#test').click();
+        });
+    </script>
+</body>
+
+</html>

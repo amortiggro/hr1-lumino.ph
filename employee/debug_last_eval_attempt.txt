@@ -1,0 +1,44 @@
+Array
+(
+    [scheduled_appointment_id] => 16
+    [interview_type] => final
+    [eval_mode] => digital
+    [ratings] => Array
+        (
+            [Deep Skills] => 5
+            [Team Fit] => 5
+            [Salary Agreement] => 5
+            [Commitment] => 5
+        )
+
+    [steps] => Array
+        (
+            [Deep Skills] => Array
+                (
+                    [remarks] => 
+                    [checked] => 1
+                )
+
+            [Team Fit] => Array
+                (
+                    [remarks] => 
+                    [checked] => 1
+                )
+
+            [Salary Agreement] => Array
+                (
+                    [remarks] => 
+                    [checked] => 1
+                )
+
+            [Commitment] => Array
+                (
+                    [remarks] => 
+                    [checked] => 1
+                )
+
+        )
+
+    [recommendation] => hired
+    [result] => hired
+)

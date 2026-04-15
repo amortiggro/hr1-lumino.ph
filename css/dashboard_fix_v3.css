@@ -1,0 +1,118 @@
+/* Dashboard Layout Fix V3 - Fixed Header & Visible Dropdowns */
+
+/* 1. RESET BODY & WRAPPER */
+body {
+    overflow-x: hidden;
+    /* Prevent horizontal scroll on body */
+}
+
+body .wrapper {
+    display: block !important;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    /* Allow dropdowns to overflow */
+}
+
+/* 2. FIX SIDEBAR POSITION */
+#leftSidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px !important;
+    z-index: 1050;
+    /* Above topnav */
+    overflow-y: auto;
+    background-color: #fff !important;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 3. FIX TOPBAR - Using Fixed Positioning */
+nav.topnav {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    /* Anchor to right */
+    left: 250px !important;
+    /* Start after sidebar */
+    width: calc(100% - 250px) !important;
+    height: 64px;
+    /* Explicit height */
+    z-index: 1000 !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    border-bottom: 1px solid #e9ecef !important;
+    padding: 0 1rem !important;
+    overflow: visible !important;
+    /* CRITICAL: Allow dropdowns to show */
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    /* Added Shadow */
+}
+
+/* Topbar Elements Fixes */
+nav.topnav .navbar-toggler {
+    display: block !important;
+    /* RESTORE BUTTON */
+    cursor: pointer !important;
+    color: #6c757d !important;
+    /* Muted gray color */
+    border: none !important;
+    outline: none !important;
+}
+
+nav.topnav .form-inline {
+    margin-left: 0 !important;
+    /* Reset margin since toggler is gone */
+}
+
+/* 4. ADJUST MAIN CONTENT */
+body .wrapper .main {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    min-height: 100vh;
+    padding-top: 80px !important;
+    /* Push down content below fixed header */
+    padding-left: 1rem;
+    padding-right: 1rem;
+    display: block !important;
+    /* Simplified display */
+    background-color: #f8f9fa;
+}
+
+/* 5. DROPDOWN FIXES */
+.dropdown-menu {
+    position: absolute !important;
+    z-index: 2000 !important;
+    /* High Z-Index to stay on top */
+    top: 100%;
+    /* Ensure it starts below the toggle */
+}
+
+/* 6. RESPONSIVE behavior */
+@media (max-width: 991.98px) {
+
+    /* Mobile: Sidebar Hidden */
+    #leftSidebar {
+        left: -250px !important;
+        transition: left 0.3s ease;
+    }
+
+    #leftSidebar.open {
+        left: 0 !important;
+    }
+
+    /* Mobile: Topnav Full Width */
+    nav.topnav {
+        left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Mobile: Content Full Width */
+    body .wrapper .main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}

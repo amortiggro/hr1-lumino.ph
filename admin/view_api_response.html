@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>API Response Viewer</title>
+    <script src="../js/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #0f0;
+        }
+
+        pre {
+            background: #000;
+            padding: 20px;
+            border: 1px solid #0f0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .error {
+            color: #f00;
+        }
+
+        .success {
+            color: #0f0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 API Response Viewer</h1>
+    <button onclick="testAPI()" style="padding: 10px 20px; font-size: 16px;">🔄 Test API</button>
+    <h2>Raw Response:</h2>
+    <pre id="raw"></pre>
+    <h2>Parsed JSON:</h2>
+    <pre id="parsed"></pre>
+
+    <script>
+        function testAPI() {
+            $('#raw').html('<span class="success">Loading...</span>');
+            $('#parsed').html('');
+
+            $.ajax({
+                url: 'api_dashboard_stats.php',
+                method: 'GET',
+                dataType: 'text', // Get as text first to see raw response
+                success: function (response) {
+                    $('#raw').html('<span class="success">SUCCESS - Status 200</span>\n\n' + response);
+
+                    try {
+                        var data = JSON.parse(response);
+                        $('#parsed').html('<span class="success">Valid JSON!</span>\n\n' + JSON.stringify(data, null, 2));
+                    } catch (e) {
+                        $('#parsed').html('<span class="error">NOT VALID JSON!</span>\n\nError: ' + e.message);
+                    }
+                },
+                error: function (xhr) {
+                    $('#raw').html('<span class="error">ERROR - Status ' + xhr.status + '</span>\n\n' + xhr.responseText);
+                    $('#parsed').html('<span class="error">Request failed</span>');
+                }
+            });
+        }
+
+        // Auto-run
+        $(document).ready(function () {
+            testAPI();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard API Test</title>
+    <script src="../js/jquery.min.js"></script>
+</head>
+
+<body>
+    <h1>Dashboard API Test</h1>
+    <button id="testBtn">Test API Call</button>
+    <pre id="result"></pre>
+
+    <script>
+        $('#testBtn').click(function () {
+            $('#result').text('Loading...');
+
+            $.ajax({
+                url: 'api_dashboard_stats.php',
+                method: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    $('#result').text(JSON.stringify(data, null, 2));
+                    console.log('API Response:', data);
+                },
+                error: function (xhr, status, error) {
+                    $('#result').text('ERROR:\n' +
+                        'Status: ' + xhr.status + '\n' +
+                        'Response: ' + xhr.responseText + '\n' +
+                        'Error: ' + error
+                    );
+                    console.error('API Error:', xhr, status, error);
+                }
+            });
+        });
+
+        // Auto-trigger on load
+        $(document).ready(function () {
+            $('#testBtn').click();
+        });
+    </script>
+</body>
+
+</html>
